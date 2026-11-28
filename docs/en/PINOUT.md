@@ -15,8 +15,8 @@
 | SC8002B amp | enable, active LOW | 1 | tested |
 | SDMMC | CLK / CMD | 5 / 4 | tested |
 | SDMMC | D0 / D1 / D2 / D3 | 6 / 7 / 2 / 3 | tested |
-| RGB LED | data | 40 | vendor/source only, not tested |
-| Boot | button | 0 | vendor/source |
+| RGB LED | data | 40 |  tested |
+| Boot | button | 0 | testet |
 | Battery | voltage ADC | 8 | vendor/source only |
 | UART0 | TX / RX | 43 / 44 | source reference; vendor tables may swap |
 | Expansion | pins | 45 / 46 | vendor/source only; check strapping constraints |
@@ -29,4 +29,4 @@ Display uses `model: CUSTOM`, `bus_mode: quad`, 40 MHz, `invert_colors: true`, `
 
 - **Tested on our unit:** display/touch, SD mount, audio record/playback, 48 kHz, web download.
 - **Other developer:** `jlmeredith/ES3C35P` confirms display/touch and reset caveats.
-- **Vendor/source only:** untested battery, RGB LED, expansion and IRQ operation.
+- **Vendor/source only:** untested battery, expansion and IRQ operation.
