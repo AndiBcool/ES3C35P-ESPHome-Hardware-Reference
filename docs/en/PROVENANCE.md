@@ -1,6 +1,6 @@
 # Provenance and verification
 
-The included hardware-demo YAML is based on a tested 48-kHz board configuration, with neutral device and entity names. On-device logs established display, touch, codec, I²S, PSRAM, SD and download. No CI or on-device run of the **neutralized** demo is claimed.
+The included hardware-demo YAML is based on a tested 48-kHz board configuration, with neutral device and entity names. On-device logs established display, touch, codec, I²S, PSRAM, SD and download. The **neutralized** demo is compiled by GitHub Actions; no on-device run of it is claimed.
 
 - LCDWiki product documentation and quick-start: https://www.lcdwiki.com/3.5inch_ESP32-S3_Display
 - Independent hardware documentation: https://github.com/jlmeredith/ES3C35P

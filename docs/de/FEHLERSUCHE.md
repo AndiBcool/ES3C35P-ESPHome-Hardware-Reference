@@ -9,7 +9,7 @@
 7. **Python `wave` meldet `unknown format: 3`:** Float-WAV; `soundfile` oder FFmpeg nutzen. Unser Beispiel schreibt PCM16.
 8. **HTTP-503-Kompilierfehler:** `HTTPD_503_SERVICE_UNAVAILABLE` existierte im verwendeten ESP-IDF-Header nicht. Die mitgelieferte Datei verwendet `httpd_resp_set_status(req, "503 Service Unavailable")`.
 9. **Webdownload:** Die erprobte Variante öffnet `aufnahme.wav` direkt per `fopen`, keine Ordnerauflistung. Port 8080 ist nicht authentifiziert.
-10. **Versionen:** ESPHome 2026.9.0 auf dem Testgerät; das neutralisierte Demo wurde noch nicht unabhängig kompiliert.
+10. **Versionen:** ESPHome 2026.9.0 auf dem Testgerät; die Demo wird per GitHub Action mit dieser Version kompiliert.
 
 ```bash
 esphome logs es3c35p-hardware-demo.yaml

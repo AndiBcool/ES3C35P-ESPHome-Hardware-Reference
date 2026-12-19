@@ -9,7 +9,7 @@
 7. **`unknown format: 3` in Python `wave`:** WAV type 3 is 32-bit float; use `soundfile` or FFmpeg. The demo writes PCM16 type 1.
 8. **`HTTPD_503_SERVICE_UNAVAILABLE` compile error:** ESP-IDF HTTP server does not expose this enum in the tested build. The included header uses `httpd_resp_set_status(req, "503 Service Unavailable")`.
 9. **HTTP list/download behavior:** the working implementation opens a known WAV via `fopen`, not directory enumeration. Port 8080 is read-only and has no authentication.
-10. **ESPHome build version:** validated logs came from 2026.9.0. This exported genericized configuration was not independently compiled/flashed.
+10. **ESPHome build version:** validated logs came from 2026.9.0. This configuration is compiled by GitHub Actions with that version; it was not flashed again after the cleanup.
 
 ### Useful log checks
 

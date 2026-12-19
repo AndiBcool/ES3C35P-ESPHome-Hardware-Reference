@@ -1,10 +1,12 @@
 # LCDWiki ES3C35P / WS-32871 — ESPHome hardware reference
 
+[![ESPHome build](https://github.com/AndiBcool/ES3C35P-ESPHome-Hardware-Reference/actions/workflows/build.yml/badge.svg)](https://github.com/AndiBcool/ES3C35P-ESPHome-Hardware-Reference/actions/workflows/build.yml)
+
 **English documentation** · [Deutsch](docs/de/README.md) · [Pinout](docs/en/PINOUT.md) · [Troubleshooting](docs/en/TROUBLESHOOTING.md)
 
 A practical ESPHome hardware bring-up and audio/SD reference for the **3.5-inch ESP32-S3 display board** sold as LCDWiki **ES3C35P** (and some WS-32871/rebranded units). This is a **hardware reference with the Robby mascot demo UI**: a full-screen illustration, LVGL touch buttons, ES8311 audio, 4-bit SDMMC WAV recording, playback, and a small read-only WAV download page. The mascot is a demonstration asset, not a required hardware component.
 
-**Status (2026-11-08):** The underlying board features were exercised on one physical ESP32-S3 using **ESPHome 2026.9.0** (ESP-IDF). Display, touch, microSD, native I²S recording, speaker playback and HTTP WAV download were observed working. The **demo YAML preserves the tested 48-kHz hardware settings, but this renamed/repackaged repository version has not itself been compiled/flashed on a board**. In particular, treat this as a reproducible reference, not a pre-certified firmware release. Other board revisions may differ.
+**Status (2026-11-08):** The underlying board features were exercised on one physical ESP32-S3 using **ESPHome 2026.9.0** (ESP-IDF). Display, touch, microSD, native I²S recording, speaker playback and HTTP WAV download were observed working. The **demo YAML preserves the tested 48-kHz hardware settings. This repository version is compiled automatically with ESPHome 2026.9.0 on every change (see badge), but has not been flashed again on a board since the cleanup.** Treat it as a reproducible reference, not a pre-certified firmware release. Other board revisions may differ.
 
 
 ## Hardware Photos

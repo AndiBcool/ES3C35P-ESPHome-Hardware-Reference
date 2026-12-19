@@ -1,10 +1,12 @@
 # LCDWiki ES3C35P / WS-32871 – ESPHome-Hardwarereferenz
 
+[![ESPHome build](https://github.com/AndiBcool/ES3C35P-ESPHome-Hardware-Reference/actions/workflows/build.yml/badge.svg)](https://github.com/AndiBcool/ES3C35P-ESPHome-Hardware-Reference/actions/workflows/build.yml)
+
 [English / Hauptseite](../../README.md) · [Pinbelegung](PINBELEGUNG.md) · [Fehlersuche](FEHLERSUCHE.md)
 
 Dieses Repository dokumentiert den **lauffähigen Arbeitsstand der 3,5-Zoll-ESP32-S3-Displayhardware**, als eigenständige Hardware-Demo mit Robby-Motiv. Das Beispiel bietet ein LVGL-Display mit Touchschaltflächen, ES8311-Audio, 48-kHz-WAV-Aufnahme/Wiedergabe, microSD und WAV-Download im lokalen Netz.
 
-**Stand 08.11.2026:** Die zugrunde liegenden Funktionen wurden mit **ESPHome 2026.9.0** an einem realen Board getestet: Display, Touch, 32-GB-FAT32-microSD, Mikrofon, Lautsprecher und WAV-Download. **Die umbenannte und neu verpackte Repository-YAML wurde noch nicht separat kompiliert oder aufgespielt; die zugrunde liegende 48-kHz-Hardwarekonfiguration wurde am Gerät getestet.** Hardwarevarianten können abweichen.
+**Stand 08.11.2026:** Die zugrunde liegenden Funktionen wurden mit **ESPHome 2026.9.0** an einem realen Board getestet: Display, Touch, 32-GB-FAT32-microSD, Mikrofon, Lautsprecher und WAV-Download. **Diese Repository-Fassung wird bei jeder Änderung automatisch mit ESPHome 2026.9.0 kompiliert (siehe Abzeichen), wurde nach der Bereinigung aber noch nicht erneut auf ein Board aufgespielt.** Andere Board-Revisionen können abweichen.
 
 ## Hardwarefotos
 

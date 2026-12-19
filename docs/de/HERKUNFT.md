@@ -1,6 +1,6 @@
 # Herkunft und Prüfumfang
 
-Die Hardwarebelegung wurde aus LCDWiki-Dokumentation, Xiaozhi-Boardcode und `jlmeredith/ES3C35P` zusammengeführt und an einem eigenen Gerät teilweise praktisch bestätigt. Die YAML basiert auf dem erprobten 48-kHz-Prototyp einschließlich des korrigierten Lautsprecher-Streams. **Die neutralisierte Fassung wurde noch nicht eigenständig kompiliert oder geflasht.**
+Die Hardwarebelegung wurde aus LCDWiki-Dokumentation, Xiaozhi-Boardcode und `jlmeredith/ES3C35P` zusammengeführt und an einem eigenen Gerät teilweise praktisch bestätigt. Die YAML basiert auf dem erprobten 48-kHz-Prototyp einschließlich des korrigierten Lautsprecher-Streams. **Die neutralisierte Fassung wird per GitHub Action kompiliert, wurde aber noch nicht erneut geflasht.**
 
 ## ST77922-Initialisierung: Quellen und Einordnung
 
