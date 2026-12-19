@@ -1,0 +1,36 @@
+name: ESPHome build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ESPHome
+        run: pip install "esphome==2026.9.0"
+      - name: Cache PlatformIO
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.platformio
+            esphome/.esphome
+          key: pio-${{ hashFiles('esphome/*.yaml') }}
+      - name: Dummy secrets
+        working-directory: esphome
+        run: |
+          cp secrets.example.yaml secrets.yaml
+          KEY=$(python -c "import base64,os;print(base64.b64encode(os.urandom(32)).decode())")
+          sed -i "s|^api_encryption_key:.*|api_encryption_key: \"$KEY\"|" secrets.yaml
+      - name: Validate
+        working-directory: esphome
+        run: esphome config es3c35p-hardware-demo.yaml > /dev/null
+      - name: Compile
+        working-directory: esphome
+        run: esphome compile es3c35p-hardware-demo.yaml

@@ -13,14 +13,14 @@ The following photos show the actual **LCDWiki ES3C35P / WS-32871** board used f
 
 | Front View – 3.5-inch Display | Rear View – ESP32-S3 PCB |
 |:---:|:---:|
-| <img src="images/ES3C3SP.jpg" alt="LCDWiki ES3C35P front view with 3.5-inch display" width="320"> | <img src="images/ES3C3SPb.jpg" alt="LCDWiki ES3C35P rear view with ESP32-S3 and connectors" width="320"> |
+| <img src="images/ES3C35P-front.jpg" alt="LCDWiki ES3C35P front view with 3.5-inch display" width="320"> | <img src="images/ES3C35P-back.jpg" alt="LCDWiki ES3C35P rear view with ESP32-S3 and connectors" width="320"> |
 
 **Board:** LCDWiki ES3C35P / WS-32871  
 **Microcontroller:** ESP32-S3  
 **Display:** 3.5-inch IPS, 320 × 480 pixels  
 **Memory:** 16 MB Flash / 8 MB PSRAM
 
-For additional technical details, see the [Hardware Pinout](docs/en/PINOUT.md) and [Connector Documentation](docs/CONNECTORS.md).
+For additional technical details, see the [Hardware Pinout](docs/en/PINOUT.md) and [Connector Documentation](docs/en/CONNECTORS.md).
 
 
 ## Features / evidence
@@ -45,20 +45,19 @@ For additional technical details, see the [Hardware Pinout](docs/en/PINOUT.md) a
 README.md                              English landing page
 esphome/es3c35p-hardware-demo.yaml    Hardware demo with Robby mascot and touch controls
 esphome/robby_display.png             Robby mascot screen image
-esphome/includes/guinea_sd_test.h     SDMMC/FAT mount helper (legacy namespace)
-esphome/includes/guinea_native_wav.h  48-kHz native I²S WAV recorder/player
-esphome/includes/guinea_wav_web.h     HTTP download helper, port 8080
+esphome/includes/es3c35p_sd.h        SDMMC/FAT mount helper
+esphome/includes/es3c35p_wav.h       48-kHz native I²S WAV recorder/player
+esphome/includes/es3c35p_wav_web.h   HTTP download helper, port 8080
+esphome/secrets.example.yaml          template for your local secrets.yaml
 docs/en/                             English detailed notes
 docs/de/                             Full German documentation
 ```
-
-The C++ helper filenames and namespaces retain their original `guinea_*` identifiers for compatibility with the tested code. These are internal identifiers; the example is a standalone hardware demo.
 
 ## Getting started (ESPHome)
 
 1. Back up any factory firmware **before flashing**. Do **not** publish raw flash dumps: they may contain Wi-Fi credentials and other secrets.
 2. Use ESPHome **2026.9.0** or a compatible release with `mipi_spi`, `st7123`, `es8311`, native `microphone`/`speaker` and LVGL. ESP-IDF framework required by this example.
-3. Copy `esphome/es3c35p-hardware-demo.yaml` into your ESPHome configuration directory. Keep the `includes/` directory beside it. Provide `wifi_ssid` and `wifi_password` in your local ESPHome `secrets.yaml` (not in Git).
+3. Copy `esphome/es3c35p-hardware-demo.yaml` into your ESPHome configuration directory. Keep the `includes/` directory beside it. Copy the entries from `esphome/secrets.example.yaml` into your local ESPHome `secrets.yaml` (not in Git): Wi-Fi, an API encryption key (generate one at [esphome.io/components/api](https://esphome.io/components/api/)) and an OTA password.
 4. Insert a FAT32 microSD card. The helper will **not format** a card if mounting fails.
 5. Validate, compile and flash, using the real config path and device serial port:
 
@@ -81,7 +80,7 @@ The supplied screen image is `esphome/robby_display.png` (included in this repos
 - Set speaker volume and mic ADC gain from ESPHome/Home Assistant entities. Mic gain uses ES8311 register `0x17` (0–32 dB control as used in the tested prototype).
 - Open `http://<device-ip>:8080/` to download `aufnahme.wav` on your local network. **No authentication/TLS**: do not expose port 8080 to the Internet.
 
-**48 kHz playback gotcha:** A 48-kHz WAV header by itself is insufficient. The native speaker stream must also receive `AudioStreamInfo(16, 1, 48000)`; otherwise the audio may play too slowly. See `guinea_native_wav.h`.
+**48 kHz playback gotcha:** A 48-kHz WAV header by itself is insufficient. The native speaker stream must also receive `AudioStreamInfo(16, 1, 48000)`; otherwise the audio may play too slowly. See `es3c35p_wav.h`.
 
 **Important:** 48 kHz sampling permits representation of frequencies up to 24 kHz *in principle*. The analog microphone/codec frequency response was **not calibrated**. An acoustic comparison found recognizable high-frequency patterns, not a certified flat response.
 

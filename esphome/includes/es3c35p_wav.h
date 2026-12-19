@@ -1,5 +1,5 @@
 #pragma once
-// Guinea Buddy v1.5: ESPHome microphone/speaker only; no legacy I2S driver.
+// ES3C35P demo: ESPHome microphone/speaker only; no legacy I2S driver.
 #include "esphome/components/microphone/microphone.h"
 #include "esphome/components/speaker/speaker.h"
 #include "esphome/components/audio/audio.h"
@@ -13,8 +13,8 @@
 #include <cstring>
 #include <algorithm>
 
-namespace guinea_native {
-static constexpr const char *TAG = "guinea_native";
+namespace es3c35p_wav {
+static constexpr const char *TAG = "es3c35p_wav";
 static constexpr const char *PATH = "/sdcard/aufnahme.wav";
 static StreamBufferHandle_t fifo = nullptr;
 static FILE *record_file = nullptr;
@@ -147,11 +147,11 @@ inline bool begin_play() {
   if (!f) { ESP_LOGE(TAG, "Keine Aufnahme vorhanden: %s", PATH); return false; }
   fclose(f);
   playing.store(true); play_done.store(false); played_bytes.store(0);
-  if (xTaskCreate(playback_task, "guinea_wav_play", 6144, nullptr, 4, nullptr) != pdPASS) {
+  if (xTaskCreate(playback_task, "es3c35p_wav_play", 6144, nullptr, 4, nullptr) != pdPASS) {
     playing.store(false); play_done.store(true);
     ESP_LOGE(TAG, "Playback Task konnte nicht starten"); return false;
   }
   ESP_LOGI(TAG, "Native WAV-Wiedergabe gestartet");
   return true;
 }
-} // namespace guinea_native
+} // namespace es3c35p_wav

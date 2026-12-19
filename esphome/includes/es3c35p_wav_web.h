@@ -1,5 +1,5 @@
 #pragma once
-// Guinea Buddy v1.7: read-only WAV listing and streaming via ESP-IDF HTTP server.
+// ES3C35P demo: read-only WAV listing and streaming via ESP-IDF HTTP server.
 #include "esp_http_server.h"
 #include "esphome/core/log.h"
 #include <dirent.h>
@@ -9,8 +9,8 @@
 #include <cstring>
 #include <string>
 
-namespace guinea_web {
-static constexpr const char *TAG = "guinea_web";
+namespace es3c35p_web {
+static constexpr const char *TAG = "es3c35p_web";
 static httpd_handle_t server = nullptr;
 
 inline bool valid_name(const char *s) {
@@ -29,19 +29,19 @@ inline esp_err_t index_handler(httpd_req_t *req) {
   httpd_resp_set_hdr(req, "Cache-Control", "no-store");
   const char *start = "<!doctype html><html lang='de'><head><meta charset='utf-8'>"
     "<meta name='viewport' content='width=device-width,initial-scale=1'>"
-    "<title>Guinea Buddy WAV</title><style>body{font:16px system-ui,sans-serif;"
+    "<title>ES3C35P WAV</title><style>body{font:16px system-ui,sans-serif;"
     "max-width:720px;margin:32px auto;padding:0 18px;background:#f7f8fa;color:#202530}"
     "li{padding:13px;background:white;margin:8px 0;border-radius:9px;list-style:none}"
     "ul{padding:0}a{color:#1267a5}small{color:#667}</style></head><body>"
-    "<h1>Guinea Buddy</h1><p>WAV-Aufnahmen auf der microSD</p>"
+    "<h1>ES3C35P</h1><p>WAV-Aufnahmen auf der microSD</p>"
     "<p><a href='/'>Liste aktualisieren</a></p><ul>";
   httpd_resp_sendstr_chunk(req, start);
   // v1.7.1: The ESP-IDF FAT VFS on this device rejects directory/stat
   // queries in the HTTP task. The audio recorder uses fopen successfully.
   // Open the known WAV directly, without opendir() or stat().
-  FILE *f = fopen(guinea_native::PATH, "rb");
+  FILE *f = fopen(es3c35p_wav::PATH, "rb");
   if (!f) {
-    ESP_LOGW(TAG, "WAV kann nicht geoeffnet werden: %s", guinea_native::PATH);
+    ESP_LOGW(TAG, "WAV kann nicht geoeffnet werden: %s", es3c35p_wav::PATH);
     httpd_resp_sendstr_chunk(req, "<li>Keine lesbare aufnahme.wav vorhanden</li>");
   } else {
     long file_size = -1;
@@ -73,7 +73,7 @@ inline esp_err_t download_handler(httpd_req_t *req) {
     return ESP_FAIL;
   }
   // Never download a file that may currently be written or played.
-  if (guinea_native::recording.load() || guinea_native::playing.load()) {
+  if (es3c35p_wav::recording.load() || es3c35p_wav::playing.load()) {
     httpd_resp_set_status(req, "503 Service Unavailable");
     httpd_resp_set_type(req, "text/plain");
     httpd_resp_sendstr(req, "Audio gerade aktiv; bitte erneut versuchen");
@@ -98,7 +98,7 @@ inline esp_err_t download_handler(httpd_req_t *req) {
       break;
     }
     // Keep the SD card free when a recording is started during transfer.
-    if (guinea_native::recording.load()) { result = ESP_FAIL; break; }
+    if (es3c35p_wav::recording.load()) { result = ESP_FAIL; break; }
   }
   fclose(f);
   if (result == ESP_OK) httpd_resp_send_chunk(req, nullptr, 0);
@@ -131,4 +131,4 @@ inline void start() {
   httpd_register_uri_handler(server, &download_uri);
   ESP_LOGI(TAG, "WAV-Webserver gestartet, Port 8080 (nur lokales Netz)");
 }
-}  // namespace guinea_web
+}  // namespace es3c35p_web

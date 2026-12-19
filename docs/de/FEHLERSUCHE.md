@@ -15,4 +15,4 @@
 esphome logs es3c35p-hardware-demo.yaml
 ```
 
-Relevante Lognamen: `es8311`, `i2s_audio.microphone`, `i2s_audio.speaker`, `st7123.touchscreen`, `guinea_sd`, `guinea_native`, `guinea_web`.
+Relevante Lognamen: `es8311`, `i2s_audio.microphone`, `i2s_audio.speaker`, `st7123.touchscreen`, `es3c35p_sd`, `es3c35p_wav`, `es3c35p_web`.

@@ -12,14 +12,14 @@ Die folgenden Fotos zeigen das tatsächlich verwendete **LCDWiki ES3C35P / WS-32
 
 | Vorderseite – 3,5-Zoll-Display | Rückseite – ESP32-S3-Platine |
 |:---:|:---:|
-| <img src="../../images/ES3C3SP.jpg" alt="LCDWiki ES3C35P Vorderseite mit 3,5-Zoll-Display" width="320"> | <img src="../../images/ES3C3SPb.jpg" alt="LCDWiki ES3C35P Rückseite mit ESP32-S3 und Anschlüssen" width="320"> |
+| <img src="../../images/ES3C35P-front.jpg" alt="LCDWiki ES3C35P Vorderseite mit 3,5-Zoll-Display" width="320"> | <img src="../../images/ES3C35P-back.jpg" alt="LCDWiki ES3C35P Rückseite mit ESP32-S3 und Anschlüssen" width="320"> |
 
 **Hardware:** LCDWiki ES3C35P / WS-32871  
 **Mikrocontroller:** ESP32-S3  
 **Display:** 3,5 Zoll IPS, 320 × 480 Pixel  
 **Speicher:** 16 MB Flash / 8 MB PSRAM
 
-Weitere technische Informationen findest du in der [Pinbelegung](PINBELEGUNG.md) und in der [Anschlussdokumentation](../CONNECTORS.md).
+Weitere technische Informationen findest du in der [Pinbelegung](PINBELEGUNG.md) und in der [Anschlussdokumentation](CONNECTORS.md).
 
 ## Funktionsstand
 
@@ -43,20 +43,21 @@ Weitere technische Informationen findest du in der [Pinbelegung](PINBELEGUNG.md)
 README.md                              englische Hauptseite
 esphome/es3c35p-hardware-demo.yaml    Hardware-Demo mit Robby-Bild
 esphome/robby_display.png             Robby-Motiv für die Anzeige
-esphome/includes/guinea_sd_test.h     SDMMC/FAT-Mount
-esphome/includes/guinea_native_wav.h  WAV-Aufnahme/Wiedergabe, 48-kHz-Fix
-esphome/includes/guinea_wav_web.h     HTTP-WAV-Download
+esphome/includes/es3c35p_sd.h        SDMMC/FAT-Mount
+esphome/includes/es3c35p_wav.h       WAV-Aufnahme/Wiedergabe, 48-kHz-Fix
+esphome/includes/es3c35p_wav_web.h   HTTP-WAV-Download
+esphome/secrets.example.yaml          Vorlage für die eigene secrets.yaml
 docs/en/                             englische Zusatzdokumentation
 docs/de/                             diese deutsche Dokumentation
 ```
 
-Die Header-Dateinamen und Namespaces behalten aus Kompatibilitätsgründen die Kennung `guinea_`. Es handelt sich um interne Bezeichner; die Demo ist eigenständig. **Das Robby-Bild ist Bestandteil der Beispieloberfläche.**
+**Das Robby-Bild ist Bestandteil der Beispieloberfläche.**
 
 ## Installation mit ESPHome
 
 1. **Original-Firmware sichern**, bevor du das Gerät flashst. Vollständige Flashabbilder niemals ungeprüft öffentlich teilen: WLAN-Daten oder Geheimnisse können enthalten sein.
 2. ESPHome **2026.9.0** oder kompatibel verwenden, ESP-IDF-Framework.
-3. `esphome/es3c35p-hardware-demo.yaml` in deinen ESPHome-Konfigurationsordner kopieren. Den Unterordner `includes/` daneben belassen. In der lokalen `secrets.yaml` die Einträge `wifi_ssid` und `wifi_password` bereitstellen.
+3. `esphome/es3c35p-hardware-demo.yaml` in deinen ESPHome-Konfigurationsordner kopieren. Den Unterordner `includes/` daneben belassen. Die Einträge aus `esphome/secrets.example.yaml` in die lokale `secrets.yaml` übernehmen (nicht ins Git): WLAN, einen API-Schlüssel (zu erzeugen unter [esphome.io/components/api](https://esphome.io/components/api/)) und ein OTA-Passwort.
 4. FAT32-microSD einlegen. Die Firmware **formatiert niemals automatisch**.
 5. Prüfen, kompilieren, installieren, Logs lesen:
 
@@ -78,7 +79,7 @@ Im ESPHome-Dashboard geht es alternativ über **Installieren** und **Logs**. Der
 
 ### Warum 48 kHz an zwei Stellen wichtig sind
 
-Eine 48-kHz-Angabe im WAV-Header genügt nicht. Bei einem früheren Test wurde eine korrekt aufgenommene Datei über den Lautsprecher **zu langsam** abgespielt. Die Lösung war die explizite Streaminformation `AudioStreamInfo(16, 1, 48000)` im Header `guinea_native_wav.h`. Die Logmeldung `Slot bit width: 16` beschreibt die I²S-Bitbreite, nicht die Wiedergabegeschwindigkeit.
+Eine 48-kHz-Angabe im WAV-Header genügt nicht. Bei einem früheren Test wurde eine korrekt aufgenommene Datei über den Lautsprecher **zu langsam** abgespielt. Die Lösung war die explizite Streaminformation `AudioStreamInfo(16, 1, 48000)` im Header `es3c35p_wav.h`. Die Logmeldung `Slot bit width: 16` beschreibt die I²S-Bitbreite, nicht die Wiedergabegeschwindigkeit.
 
 48 kHz ermöglichen theoretisch Frequenzen bis 24 kHz; die tatsächliche Mikrofonempfindlichkeit ist **nicht kalibriert**. Ein Vergleich mit einem abgespielten Pfeiflaut zeigte wiedererkennbare hochfrequente Muster, beweist aber keinen linearen Frequenzgang.
 

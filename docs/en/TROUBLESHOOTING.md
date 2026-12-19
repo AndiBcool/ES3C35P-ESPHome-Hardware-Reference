@@ -17,4 +17,4 @@
 esphome logs es3c35p-hardware-demo.yaml
 ```
 
-Look for `es8311`, `i2s_audio.microphone`, `i2s_audio.speaker`, `st7123.touchscreen`, `guinea_sd`, `guinea_native`, and `guinea_web`. On a working test unit, ESPHome reported the ES8311 at `0x18`, touch at `0x55`, 8 MB PSRAM and a 320×480 display.
+Look for `es8311`, `i2s_audio.microphone`, `i2s_audio.speaker`, `st7123.touchscreen`, `es3c35p_sd`, `es3c35p_wav`, and `es3c35p_web`. On a working test unit, ESPHome reported the ES8311 at `0x18`, touch at `0x55`, 8 MB PSRAM and a 320×480 display.

@@ -4,11 +4,11 @@
 #include "sdmmc_cmd.h"
 #include "driver/sdmmc_host.h"
 
-namespace guinea_buddy {
+namespace es3c35p_sd {
 static sdmmc_card_t *sd_card = nullptr;
 static bool sd_mounted = false;
 inline void sd_test_once() {
-  static const char *TAG = "guinea_sd";
+  static const char *TAG = "es3c35p_sd";
   if (sd_mounted) {
     ESP_LOGI(TAG, "microSD bereits eingebunden");
     return;
@@ -38,4 +38,4 @@ inline void sd_test_once() {
   const double mb = (double) sd_card->csd.capacity * sd_card->csd.sector_size / (1024.0 * 1024.0);
   ESP_LOGI(TAG, "microSD erkannt: %.1f MiB, Sektor %u Bytes", mb, (unsigned) sd_card->csd.sector_size);
 }
-}  // namespace guinea_buddy
+}  // namespace es3c35p_sd
